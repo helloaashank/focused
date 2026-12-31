@@ -32,7 +32,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.EventNote
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
-import androidx.compose.material.icons.filled.Waves
 import androidx.compose.material.icons.rounded.BarChart
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Favorite
@@ -42,6 +41,7 @@ import androidx.compose.material.icons.rounded.HourglassEmpty
 import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Public
+import androidx.compose.material.icons.rounded.SelfImprovement
 import androidx.compose.material.icons.rounded.Timer
 import androidx.compose.material.icons.rounded.VolunteerActivism
 import androidx.compose.material.icons.rounded.WarningAmber
@@ -89,6 +89,8 @@ import androidx.core.net.toUri
 import dev.pranav.reef.R
 import dev.pranav.reef.accessibility.BlockerService
 import dev.pranav.reef.timer.TimerStateManager
+import dev.pranav.reef.ui.PetMood
+import dev.pranav.reef.ui.StudyPetCard
 import dev.pranav.reef.ui.Typography
 import dev.pranav.reef.util.isAccessibilityServiceEnabledForBlocker
 import dev.pranav.reef.util.isBlockerServiceOperational
@@ -158,7 +160,7 @@ fun HomeContent(
             LargeTopAppBar(
                 title = {
                     Text(
-                        stringResource(R.string.app_name),
+                        "Focused",
                         style = MaterialTheme.typography.headlineLarge.copy(
                             fontWeight = FontWeight.Bold,
                             letterSpacing = (-1).sp
@@ -221,6 +223,15 @@ fun HomeContent(
                     }
                 }
             }
+
+            StudyPetCard(
+                mood = when {
+                    timerState.isPaused -> PetMood.PAUSED
+                    timerState.isRunning && (currentTimerState == "SHORT_BREAK" || currentTimerState == "LONG_BREAK") -> PetMood.BREAK
+                    timerState.isRunning -> PetMood.FOCUSED
+                    else -> PetMood.IDLE
+                }
+            )
 
             FocusHeader(
                 onSlideProgress = onSlideProgressChange,
@@ -315,7 +326,7 @@ fun HomeContent(
             }
 
             Text(
-                text = "Configure limits",
+                text = "Focus toolkit",
                 style = MaterialTheme.typography.labelLarge.copy(
                     fontWeight = FontWeight.Bold,
                     letterSpacing = 0.5.sp
@@ -463,7 +474,7 @@ fun FocusHeader(
                 color = MaterialTheme.colorScheme.onSurface
             )
             Text(
-                text = "Hold down the ring to begin your focus session",
+                text = "Hold the ring to start a study session",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
                 textAlign = TextAlign.Center
@@ -565,14 +576,14 @@ private fun HoldToFocusAnchor(
                 modifier = Modifier.fillMaxSize()
             ) {
                 Icon(
-                    imageVector = Icons.Filled.Waves,
+                    imageVector = Icons.Rounded.SelfImprovement,
                     contentDescription = null,
                     modifier = Modifier.size(26.dp),
                     tint = if (isPressing) activeColor else MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Spacer(Modifier.height(6.dp))
                 Text(
-                    text = if (isPressing) "HOLDING..." else "DIVE IN",
+                    text = if (isPressing) "HOLDING..." else "START",
                     style = MaterialTheme.typography.labelMedium.copy(
                         fontWeight = FontWeight.Black,
                         letterSpacing = 1.5.sp
