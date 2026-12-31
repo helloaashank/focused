@@ -52,7 +52,7 @@
 
         <activity
             android:name=".intro.AppIntroActivity"
-            android:label="Reef" />
+            android:label="Focused" />
 
         <activity
             android:name=".AboutActivity"

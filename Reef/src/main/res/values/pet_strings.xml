@@ -1,0 +1,12 @@
+<resources>
+    <!-- Study pet strings -->
+    <string name="pet_name">Pip</string>
+    <string name="pet_idle">Hi! Let us get some studying done.</string>
+    <string name="pet_focused">Nice! I am studying with you.</string>
+    <string name="pet_paused">Take your time. I will wait here.</string>
+    <string name="pet_break">Break time. Stretch a little!</string>
+    <string name="pet_status_ready">Ready to study</string>
+    <string name="pet_status_focusing">Focusing</string>
+    <string name="pet_status_paused">Paused</string>
+    <string name="pet_status_break">On a break</string>
+</resources>
