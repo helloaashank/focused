@@ -25,6 +25,7 @@ import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -765,43 +766,51 @@ private fun ReefBottomNavBar(
     selectedItem: Int,
     onItemSelected: (Int) -> Unit
 ) {
-    Surface(
-        modifier = Modifier.fillMaxWidth(),
-        color = MaterialTheme.colorScheme.surfaceContainer,
-        shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp)
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .navigationBarsPadding()
+            .padding(horizontal = 16.dp, vertical = 8.dp)
     ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(top = 8.dp, bottom = 8.dp, start = 16.dp, end = 16.dp)
-                .navigationBarsPadding(),
-            horizontalArrangement = Arrangement.SpaceAround,
-            verticalAlignment = Alignment.CenterVertically
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            color = MaterialTheme.colorScheme.surfaceContainerHigh,
+            shape = RoundedCornerShape(28.dp),
+            tonalElevation = 2.dp,
+            shadowElevation = 4.dp
         ) {
-            BottomNavItem(
-                icon = Icons.Rounded.Home,
-                label = stringResource(R.string.nav_home),
-                selected = selectedItem == 0,
-                onClick = { onItemSelected(0) }
-            )
-            BottomNavItem(
-                icon = Icons.Rounded.BarChart,
-                label = stringResource(R.string.nav_stats),
-                selected = selectedItem == 1,
-                onClick = { onItemSelected(1) }
-            )
-            BottomNavItem(
-                icon = Icons.Rounded.EmojiNature,
-                label = stringResource(R.string.nav_focus),
-                selected = selectedItem == 2,
-                onClick = { onItemSelected(2) }
-            )
-            BottomNavItem(
-                icon = Icons.Rounded.Settings,
-                label = stringResource(R.string.nav_settings),
-                selected = selectedItem == 3,
-                onClick = { onItemSelected(3) }
-            )
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 8.dp, vertical = 8.dp),
+                horizontalArrangement = Arrangement.SpaceAround,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                BottomNavItem(
+                    icon = Icons.Rounded.Home,
+                    label = stringResource(R.string.nav_home),
+                    selected = selectedItem == 0,
+                    onClick = { onItemSelected(0) }
+                )
+                BottomNavItem(
+                    icon = Icons.Rounded.BarChart,
+                    label = stringResource(R.string.nav_stats),
+                    selected = selectedItem == 1,
+                    onClick = { onItemSelected(1) }
+                )
+                BottomNavItem(
+                    icon = Icons.Rounded.EmojiNature,
+                    label = stringResource(R.string.nav_focus),
+                    selected = selectedItem == 2,
+                    onClick = { onItemSelected(2) }
+                )
+                BottomNavItem(
+                    icon = Icons.Rounded.Settings,
+                    label = stringResource(R.string.nav_settings),
+                    selected = selectedItem == 3,
+                    onClick = { onItemSelected(3) }
+                )
+            }
         }
     }
 }
