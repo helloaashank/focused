@@ -5,6 +5,9 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -33,9 +36,13 @@ jobs:
         with:
           name: app-debug
           path: Reef/build/outputs/apk/debug
+          if-no-files-found: error
+          retention-days: 30
 
       - name: Upload release apks
         uses: actions/upload-artifact@v7
         with:
           name: app-release
           path: Reef/build/outputs/apk/release
+          if-no-files-found: error
+          retention-days: 30
