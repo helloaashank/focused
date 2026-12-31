@@ -98,10 +98,10 @@ fun AppIntroScreen() {
     val pages = listOfNotNull(
         // 1. Welcome Slide
         IntroPage(
-            title = stringResource(R.string.app_name),
+            title = "Focused",
             description = stringResource(R.string.app_description),
             icon = Icons.Rounded.HourglassTop,
-            backgroundColor = Color(0xFF093A8F),
+            backgroundColor = Color(0xFF1F6F5C),
             contentColor = Color.White,
             onNext = { true }
         ),
@@ -111,7 +111,7 @@ fun AppIntroScreen() {
             title = stringResource(R.string.accessibility_service),
             description = stringResource(R.string.accessibility_service_description),
             icon = Icons.Rounded.AccessibilityNew,
-            backgroundColor = Color(0xFFFF3D00),
+            backgroundColor = Color(0xFFA9562E),
             contentColor = Color.White,
             onNext = {
                 if (!context.isAccessibilityServiceEnabledForBlocker() || !blockerConnected) {
@@ -126,7 +126,7 @@ fun AppIntroScreen() {
             title = stringResource(R.string.app_usage_statistics),
             description = stringResource(R.string.app_usage_statistics_description),
             icon = Icons.Rounded.QueryStats,
-            backgroundColor = Color(0xFF536DFE),
+            backgroundColor = Color(0xFF4455A8),
             contentColor = Color.White,
             onNext = {
                 if (!context.hasUsageStatsPermission()) {
@@ -142,7 +142,7 @@ fun AppIntroScreen() {
                 title = stringResource(R.string.notification_permission),
                 description = stringResource(R.string.notification_permission_description),
                 icon = Icons.Rounded.NotificationsActive,
-                backgroundColor = Color(0xFFF19C32),
+                backgroundColor = Color(0xFFB07A2A),
                 contentColor = Color.White,
                 onNext = {
                     val granted = ContextCompat.checkSelfPermission(
@@ -162,7 +162,7 @@ fun AppIntroScreen() {
             title = stringResource(R.string.battery_optimization_exception),
             description = stringResource(R.string.battery_optimization_exception_description),
             icon = Icons.Rounded.BatteryChargingFull,
-            backgroundColor = Color(0xFF00BFA5),
+            backgroundColor = Color(0xFF3B7A57),
             contentColor = Color.White,
             onNext = {
                 val isIgnoring = powerManager.isIgnoringBatteryOptimizations(context.packageName)
@@ -187,7 +187,7 @@ fun AppIntroScreen() {
                 title = stringResource(R.string.do_not_disturb_permission),
                 description = stringResource(R.string.do_not_disturb_permission_description),
                 icon = Icons.Rounded.DoNotDisturbOn,
-                backgroundColor = Color(0xFF8968D5),
+                backgroundColor = Color(0xFF6B5CA5),
                 contentColor = Color.White,
                 onNext = {
                     if (!context.hasDndPermission()) {
